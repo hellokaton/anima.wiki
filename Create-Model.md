@@ -3,7 +3,7 @@ Creating a database `Model` is very easy, Anima needs you to know some conventio
 ## Model Agreement
 
 * The model class is named after the hump(`HelloWorld`、`User`)
-* The corresponding database table is a plural of the class name, separated by an underscore (`_`)(`hello_words`、`users`)
+* The corresponding database table is a plural of the class name, separated by an underscore (`hello_words`、`users`)
 * Field naming is also the same
 * Default primary key is `id`
 
