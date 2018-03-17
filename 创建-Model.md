@@ -65,4 +65,4 @@ Anima 提供了 `@Ignore` 注解，你可以用于字段之上，当你的系统
 private String productName;
 ```
 
-搞定！
+搞定！了解了这些之后我们就可以开始 [操作数据库](https://github.com/biezhi/anima/wiki/%E6%9F%A5%E8%AF%A2%E6%95%B0%E6%8D%AE) 了，Let's Go~
