@@ -1,5 +1,12 @@
 # Anima roadmap
 
+### 0.0.4
+
+* Add `gt`、`lt`、`gte`、`lte` method
+* Finished [#2](https://github.com/biezhi/anima/issues/2) [#6](https://github.com/biezhi/anima/issues/6)
+* `ResultKey` add `asString()` method
+* Add database dialect
+
 ### 0.0.3
 
 * Fixed SQLite transaction BUG
