@@ -12,7 +12,7 @@
 * [[ Integration with Spring Framework]]
 
 **Other resources**
-* [Javadoc](http://javadoc.sql2o.org/)
-* [Anima on Gitter](https://gitter.im/anima)
+* [Javadoc](#)
+* [Anima on Gitter](https://gitter.im/anima-chat/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 ***
