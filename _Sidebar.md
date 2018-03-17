@@ -9,7 +9,7 @@
 * [[ Save to DB ]]
 * [[ Updates and Deletes ]]
 * [[ Transaction ]]
-* [[ Integration with Spring Framework]]
+* [[ Integration with Spring ]]
 
 **Other resources**
 * [Javadoc](#)
