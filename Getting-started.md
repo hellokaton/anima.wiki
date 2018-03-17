@@ -70,6 +70,6 @@ Set the log output `SQL` to print and configure `logback.xml`
 </configuration>  
 ```
 
-Well, the log configuration is OK, don't forget to add your database driver
+Well, the log configuration is OK, don't forget to add your database driver.
 
 Next we begin to [Create a `Model`](https://github.com/biezhi/anima/wiki/Create-Model) to operate the database.
