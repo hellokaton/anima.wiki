@@ -31,4 +31,38 @@ public class User extends Model {
 }
 ```
 
-这样就完成了 `Model` 的创建。
+这样就完成了 `Model` 的创建，下面介绍一些其他的操作（可能大部分情况你用不到）。
+
+## Model 配置
+
+### 配置表名和主键
+
+Anima 提供了一个注解 `@Table` 帮助你在类上面自定义表名和主键，比如表名是 `user_info`、主键是 `uid`。
+
+```java
+@Table(name = "user_info", pk = "uid")
+public class User extends Model {
+    private Integer uid;
+}
+```
+
+### 忽略字段
+
+有些时候我们在 `Model` 中定义了一些字段，他们并不是数据库中的字段，所以对他们进行忽略，否则查询出的数据会自动映射，这样会产生异常。
+
+Anima 提供了 `@Ignore` 注解，你可以用于字段之上，当你的系统中有多个同名注解的时候记得 package 是 `io.github.biezhi.anima.annotation` 下的哦 😯
+
+### 自定义列名
+
+大多数情况下我是不会用到这个操作的，但是难免遇到表不是我们创建的，不符合规范。
+比如在表中遇到一个字段 `productname`，这个字段我们在字段中是 `productName`，
+但这样写的话就会出问题了，会匹配到字段 `product_name`，这就尴尬了。。。
+
+此时 Anima 提供了 `@Column` 字段帮你纠正这些不规范的操作。
+
+```java
+@Column(name = "productname")
+private String productName;
+```
+
+搞定！
