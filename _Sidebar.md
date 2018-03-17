@@ -8,7 +8,7 @@
 * [[ Query DB ]]
 * [[ Save to DB ]]
 * [[ Updates and Deletes ]]
-* [[ Transactions ]]
+* [[ Transaction ]]
 * [[ Integration with Spring Framework]]
 
 **Other resources**
