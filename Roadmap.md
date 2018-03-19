@@ -1,5 +1,10 @@
 # Anima roadmap
 
+### 0.0.5
+
+* Add `or` method
+* Support lambda expression
+
 ### 0.0.4
 
 * Add `gt`、`lt`、`gte`、`lte` method
