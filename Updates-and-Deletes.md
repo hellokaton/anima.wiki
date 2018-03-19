@@ -22,11 +22,18 @@ user.update();
 // UPDATE users SET age = ?, user_name = ? WHERE id = ?
 ```
 
-**Update By Primary Key**
+**Update by primary key**
 
 ```java
 new User().set("user_name", "jack").updateById(3);
 // UPDATE users SET user_name = ? WHERE id = ?
+```
+
+**Update by lambda**
+
+```java
+update().from(User.class).set(User::getUserName, "base64").updateById(3);
+update().from(User.class).set(User::getUserName, "base64").where(User::getId).eq(2).execute();
 ```
 
 ## Delete Data
@@ -61,4 +68,11 @@ Anima.deleteBatch(User.class, 1, 2, 3);
 Anima.deleteBatch(User.class, List<Integer>);
 
 // DELETE FROM users WHERE id in (?, ?, ?)
+```
+
+**Delete by lambda**
+
+```java
+delete().from(User.class).where(User::getId).eq(1).execute();
+delete().from(User.class).where(User::getAge).lte(20).execute();
 ```
