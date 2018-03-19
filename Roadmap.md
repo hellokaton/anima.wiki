@@ -1,5 +1,11 @@
 # Anima roadmap
 
+### 0.0.6
+
+* Add `HasOne`、`HasMany`、`BelongsTo` Relation
+* Improve program performance, add `AnimaCache` class
+* Support custom Exception rollback type
+
 ### 0.0.5
 
 * Add `or` method
