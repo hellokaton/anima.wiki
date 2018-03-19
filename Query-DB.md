@@ -110,7 +110,8 @@ Sometimes people do not like to write blunt SQL because they will encounter refa
 User user = select().from(User.class).where(User::getUserName).eq("jack").one();
 ```
 
-```javaList<User> user = select().from(User.class)
+```java
+List<User> user = select().from(User.class)
                 .where(User::getUserName).notNull()
                 .and(User::getAge).gt(10)
                 .all();
