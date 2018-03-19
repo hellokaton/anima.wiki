@@ -118,3 +118,97 @@ List<User> user = select().from(User.class)
 ```
 
 As you can see, in fact, the changes are simpler than the previous ones, except that the column to be operated on is replaced by a method reference (`User::getUserName`). The others are the same.
+
+
+## Relation Query
+
+There are times when the data we are querying is related. At this time, using a single-table query has some disadvantages. For example, an article can have multiple comments. The relationship between articles and comments is one-to-many (hasMany); The relationship with the article is many-to-one (belongsTo); there is also a relationship where the user has a personal information (hasOne), which can also be expressed in Anima.
+There is no way to use a union query here. To make things simple, we only need to query multiple times through the foreign key relationship. This is all done by the framework. You only need to understand the rules and use a few annotations.
+
+Assuming there are a few `Model`
+
+```java
+public class Post extends Model {
+    private Long pid;
+    private String title;
+    // getter setter and other
+}
+
+public class Comment extends Model {
+    private Long cid;
+    private Long pid;
+    private String content;
+    // getter setter and other
+}
+```
+
+Many times when we display articles, we also display comments. In the past, we first searched for articles and then inquired them based on the article's primary key. This is tricky. We use relationships to solve this problem.
+
+The requirement is to query the list of comments at the same time when the article is queried. You need to modify the structure of `Post`.
+
+```java
+public class Post extends Model {
+    private Long pid;
+    private String title;
+    
+    @HasMany(fk = "pid")
+    private List<Comment> comments;
+    // getter setter and other
+}
+```
+
+At this point, when you execute `select().from(Post.class).order("id desc").limit(5)`, the result of `Comment` will be automatically mapped in the `Post` model.
+Explain `@HasMany`, which is a one-to-many mapping relationship where an article has multiple comments, where `fk` is the `pid` foreign key in the `comments` table.
+
+> Note that `fk` fills in the database column name, not the field name.
+
+The structure is similar to this when you need to query the personal information of `User`
+
+```java
+public class User extends Model {
+    private Long uid;
+    @HasOne(fk = "uid")
+    private Profile profile;
+}
+
+public class Profile extends Model {
+    private Long uid;
+    private String nickName;
+    private String sign;
+    // ...
+}
+```
+
+Each `User` has a corresponding `Profile`, their relationship is one-to-one, we use the `@HasOne` annotation to complete the mapping.
+
+When we view an order information, this order will use the same information with the user's contact information.
+
+```java
+public class OrderInfo extends Model {
+    private Long id;
+    private Long contactId;
+    private String orderName;
+    @BelongsTo(fk = "contact_id")
+    private Contact contact;
+}
+
+public class Contact extends Model {
+    private Long id;
+    private String telphone;
+}
+```
+
+This time the query `OrderInfo` will query `Contact` in turn, where `fk` is the `contact_id` field in the `order_infos` table. The generated SQL is
+
+```sql
+SELECT * FROM order_infos WHERE id = ?
+SELECT * FROM contacts WHERE id = ?  // id is the contactId from the above statement.
+```
+
+Sometimes we don't want all queries to be associated with another table. For example, when I am modifying user information, I don't need to query `Comment`, I can use the `exclude` method to filter relationships.
+
+```java
+exclude(Class<? extends Annotation>... relations)
+```
+
+This method allows you to pass one or more relationship annotations. When you don't need an association, you can filter them in this query.
