@@ -101,3 +101,19 @@ Page<User> userPage = select().from(User.class).order("id desc").page(1, 3);
 ```
 
 The paging object `Page` stores information such as the top and bottom pages, the total number of records, the total number of pages, whether there are top and bottom pages, and so on.
+
+## Lambda expressions
+
+Sometimes people do not like to write blunt SQL because they will encounter refactoring issues, such as writing `user_age > ?` When modifying fields, you may forget to modify the SQL statement. In Anima you can use lambda expressions to improve this problem, with a few examples.
+
+```java
+User user = select().from(User.class).where(User::getUserName).eq("jack").one();
+```
+
+```javaList<User> user = select().from(User.class)
+                .where(User::getUserName).notNull()
+                .and(User::getAge).gt(10)
+                .all();
+```
+
+As you can see, in fact, the changes are simpler than the previous ones, except that the column to be operated on is replaced by a method reference (`User::getUserName`). The others are the same.
