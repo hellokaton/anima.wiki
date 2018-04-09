@@ -9,7 +9,7 @@ Now that we're trying to use the `Anima` database, the Anima is based on Java8, 
 <dependency>
     <groupId>io.github.biezhi</groupId>
     <artifactId>anima</artifactId>
-    <version>0.0.8</version>
+    <version>0.1.0</version>
 </dependency>
 ```
 
