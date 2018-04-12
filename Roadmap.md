@@ -1,5 +1,19 @@
 # Anima roadmap
 
+### 0.1.2
+
+* fixed paging closed connection
+
+### 0.0.8
+
+* fixed [#13](https://github.com/biezhi/anima/issues/13)
+
+### 0.0.7
+
+* Add sql2o test code
+* Optimization code
+* Allow use sql limit
+
 ### 0.0.6
 
 * Add `HasOne`、`HasMany`、`BelongsTo` Relation
