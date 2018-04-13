@@ -40,19 +40,31 @@ There are many conditions here, below is a table of conditions.
 
 | Conditions | Param Example | SQL |
 |:-----:|:-----|:-----|
+|:-----:|:-----|:-----|
 | `where` | `where("id", 10)`  | `WEHRE id = ?` |
 | `where` | `where("age > ?", 10)`  | `WEHRE age > ?` |
+| `where` | `where(User::getAge).gt(10)`  | `WEHRE age > ?` |
 | `like` | `like("user_name", "jac%")`  | `WEHRE user_name like ?` |
+| `like` | `like(User::getUserName, "jac%")`  | `WEHRE user_name like ?` |
 | `isNotNull` | `isNotNull("user_name")`  | `WEHRE user_name IS NOT NULL` |
+| `isNotNull` | `isNotNull(User::getUserName)`  | `WEHRE user_name IS NOT NULL` |
 | `isNull` | `isNull("user_name")`  | `WEHRE user_name IS NULL` |
-| `not` | `not("age", 27)`  | `WEHRE age <> ?` |
+| `isNull` | `isNull(User::getUserName)`  | `WEHRE user_name IS NULL` |
+| `notEq` | `notEq("age", 27)`  | `WEHRE age != ?` |
+| `notEq` | `notEq(User::getAge, 27)`  | `WEHRE age != ?` |
 | `in` | `in("age", 10, 22, 32)`  | `WEHRE age IN (?, ?, ?)` |
 | `in` | `in("age", list)`  | `WEHRE in (?, ?, ?)` |
+| `in` | `in(User::getAge, list)`  | `WEHRE in (?, ?, ?)` |
 | `between` | `between("age", 10, 22)`  | `WEHRE age BETWEEN ? and ?` |
+| `between` | `between(User::getAge, 10, 22)`  | `WEHRE age BETWEEN ? and ?` |
 | `gt` | `gt("age", 10)`  | `WEHRE age > ?` |
+| `gt` | `gt(User::getAge, 10)`  | `WEHRE age > ?` |
 | `gte` | `gte("age", 10)`  | `WEHRE age >= ?` |
+| `gte` | `gte(User::getAge, 10)`  | `WEHRE age >= ?` |
 | `lt` | `lt("age", 10)`  | `WEHRE age < ?` |
+| `lt` | `lt(User::getAge, 10)`  | `WEHRE age < ?` |
 | `lte` | `lte("age", 10)`  | `WEHRE age <= ?` |
+| `lte` | `lte(User::getAge, 10)`  | `WEHRE age <= ?` |
 
 ## Query By Custom SQL
 
@@ -66,10 +78,24 @@ or
 List<String> names = select().bySQL(String.class, "select user_name from users limit ?", 3).all();
 ```
 
+**paging**
+
+```java
+Page<User> userPage = select().bySQL(User.class, "select * from users").page(1, 10);
+```
+
+
 ## Query the specified column
 
 ```java
 User user = select("user_name").from(User.class).one();
+// SELECT user_name FROM users LIMIT 1
+```
+
+Or
+
+```java
+User user = select(User::getUserName).from(User.class).one();
 // SELECT user_name FROM users LIMIT 1
 ```
 
