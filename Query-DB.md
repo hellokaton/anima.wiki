@@ -106,16 +106,17 @@ User user = select("user_name").from(User.class).order("id desc").one();
 // SELECT user_name FROM users ORDER BY id desc LIMIT 1
 ```
 
+Or
+
+```java
+select().from(User.class).order(User::getId, OrderBy.DESC).order(User::getAge, OrderBy.ASC).all();
+```
+
 ## Query limit
 
 ```java
 List<User> users = select().from(User.class).order("id desc").limit(5);
 // SELECT * FROM users ORDER BY id desc LIMIT 5
-```
-
-```java
-List<User> users = select().from(User.class).order("id desc").limit(2, 3);
-// SELECT * FROM users ORDER BY id desc LIMIT 2, 3
 ```
 
 ## Paging
