@@ -40,7 +40,6 @@ There are many conditions here, below is a table of conditions.
 
 | Conditions | Param Example | SQL |
 |:-----:|:-----|:-----|
-|:-----:|:-----|:-----|
 | `where` | `where("id", 10)`  | `WEHRE id = ?` |
 | `where` | `where("age > ?", 10)`  | `WEHRE age > ?` |
 | `where` | `where(User::getAge).gt(10)`  | `WEHRE age > ?` |
