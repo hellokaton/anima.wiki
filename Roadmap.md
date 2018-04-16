@@ -1,5 +1,10 @@
 # Anima roadmap
 
+### 0.2.0
+
+* remove `HasOne`、`HasMany` annotation
+* add `join` method
+
 ### 0.1.2
 
 * fixed paging closed connection
