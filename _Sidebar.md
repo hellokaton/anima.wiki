@@ -10,6 +10,7 @@
 * [[ Updates and Deletes ]]
 * [[ Transaction ]]
 * [[ Integration with Spring ]]
+* [[ Advanced Usage ]]
 
 **Other resources**
 * [Javadoc](#)
@@ -25,3 +26,4 @@
 * [[ 更新和删除 ]]
 * [[ 事务操作 ]]
 * [[ 在 Spring 框架中使用 ]]
+* [[ 高级用法 ]]
