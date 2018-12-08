@@ -9,14 +9,14 @@ Now that we're trying to use the `Anima` database, the Anima is based on Java8, 
 <dependency>
     <groupId>io.github.biezhi</groupId>
     <artifactId>anima</artifactId>
-    <version>0.2.4</version>
+    <version>0.2.5</version>
 </dependency>
 ```
 
 ## Use Gradle
 
 ```bash
-compile 'io.github.biezhi:anima:0.2.4'
+compile 'io.github.biezhi:anima:0.2.5'
 ```
 
 Now that you've completed the configuration, try to use the newer version of dependencies and see the latest maven version number in [README](https://github.com/biezhi/anima).
