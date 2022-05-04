@@ -7,19 +7,19 @@ Now that we're trying to use the `Anima` database, the Anima is based on Java8, 
 
 ```xml
 <dependency>
-    <groupId>io.github.biezhi</groupId>
+    <groupId>com.hellokaton</groupId>
     <artifactId>anima</artifactId>
-    <version>0.2.5</version>
+    <version>0.3.0</version>
 </dependency>
 ```
 
 ## Use Gradle
 
 ```bash
-compile 'io.github.biezhi:anima:0.2.5'
+compile 'com.hellokaton:anima:0.3.0'
 ```
 
-Now that you've completed the configuration, try to use the newer version of dependencies and see the latest maven version number in [README](https://github.com/biezhi/anima).
+Now that you've completed the configuration, try to use the newer version of dependencies and see the latest maven version number in [README](https://github.com/hellokaton/anima).
 
 ## Configure database connect
 
@@ -72,4 +72,4 @@ Set the log output `SQL` to print and configure `logback.xml`
 
 Well, the log configuration is OK, don't forget to add your database driver.
 
-Next we begin to [Create a `Model`](https://github.com/biezhi/anima/wiki/Create-Model) to operate the database.
+Next we begin to [Create a `Model`](https://github.com/hellokaton/anima/wiki/Create-Model) to operate the database.
