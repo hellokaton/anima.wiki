@@ -9,14 +9,14 @@ Now that we're trying to use the `Anima` database, the Anima is based on Java8, 
 <dependency>
     <groupId>com.hellokaton</groupId>
     <artifactId>anima</artifactId>
-    <version>0.3.0</version>
+    <version>0.3.1</version>
 </dependency>
 ```
 
 ## Use Gradle
 
 ```bash
-compile 'com.hellokaton:anima:0.3.0'
+compile 'com.hellokaton:anima:0.3.1'
 ```
 
 Now that you've completed the configuration, try to use the newer version of dependencies and see the latest maven version number in [README](https://github.com/hellokaton/anima).
