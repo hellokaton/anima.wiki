@@ -7,7 +7,7 @@
     <property name="username">user</property>
     <property name="password">pass</property>
 </bean>
-<bean id="anima" class="io.github.biezhi.anima.Anima">
+<bean id="anima" class="com.hellokaton.anima.Anima">
     <constructor-arg index="0" ref="mysqlDS"/>
 </bean>
 ```
