@@ -3,7 +3,7 @@ Anima provides a way to query the database in the same way as using Stream in Ja
 First we import the `select` global static method `Anima`.
 
 ```java
-import static io.github.biezhi.anima.Anima.select;
+import static com.hellokaton.anima.Anima.select;
 ```
 
 ## Query By Primary Key
